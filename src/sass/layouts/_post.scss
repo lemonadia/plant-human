@@ -1,0 +1,133 @@
+/* -------------------------------------------------
+   POST
+------------------------------------------------- */
+
+.post {
+  padding-top: var(--header-hp-height);
+  padding-bottom: 10rem;
+}
+
+.post__content p {
+  margin-bottom: 2rem;
+}
+
+.post__navigation {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 40px;
+  font-size: 14px;
+}
+
+.post__next-button {
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+  gap: 1rem;
+}
+
+.post__prev-button {
+  display: flex;
+  gap: 1rem;
+  text-align: left;
+}
+
+.post__slider {
+  height: 480px;
+}
+
+.post__wrapper {
+  height: 100%;
+}
+
+.post__image {
+  height: 100%;
+  width: auto;
+}
+
+/* Breakpoint zamiast mq(dt) */
+@media (min-width: 1024px) {
+  .post__next-button,
+  .post__prev-button {
+    max-width: 40vw;
+  }
+}
+
+/* -------------------------------------------------
+   TILE POST
+------------------------------------------------- */
+
+.tile-post {
+  display: block;
+  margin-bottom: 10rem;
+}
+
+.tile-post img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  display: block;
+
+  transition:
+    opacity 0.6s ease-in-out,
+    mask-size 0.6s cubic-bezier(.2,.8,.2,1),
+    -webkit-mask-size 0.6s cubic-bezier(.2,.8,.2,1);
+}
+
+
+
+/* ============================================
+   WSPÓLNE USTAWIENIA MASKI – IMAGE WIDOCZNY
+============================================ */
+
+.tile-post.leaf img,
+.tile-post.egg img,
+.tile-post.circle img,
+.tile-post.square img {
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+
+  mask-position: center;
+  -webkit-mask-position: center;
+
+  /* START – pełny obraz (maska przesadnie duża) */
+  mask-size: 500% 500%;
+  -webkit-mask-size: 500% 500%;
+}
+
+/* HOVER – wchodzi prawdziwy kształt */
+.tile-post.leaf:hover img,
+.tile-post.egg:hover img,
+.tile-post.circle:hover img,
+.tile-post.square:hover img {
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+
+/* -------------------------------------------------
+   KSZTAŁTY
+------------------------------------------------- */
+
+/* LEAF */
+.tile-post.leaf img {
+  mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><path d="M260,1.4S172.9-3.4,122.1,47.3c-50.8,50.8-46,137.9-46,137.9s87.1,4.8,137.9-46C264.8,88.5,260,1.4,260,1.4Z"/></svg>');
+  -webkit-mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><path d="M260,1.4S172.9-3.4,122.1,47.3c-50.8,50.8-46,137.9-46,137.9s87.1,4.8,137.9-46C264.8,88.5,260,1.4,260,1.4Z"/></svg>');
+}
+
+/* EGG */
+.tile-post.egg img {
+  mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><path d="M243,43.4c14,33-28.2,82.6-94.3,110.6c-66.1,28-131,24-145.1-9C-10.3,111.9,31.9,62.4,98,34.3c66.1-28,131-24,145.1,9Z"/></svg>');
+  -webkit-mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><path d="M243,43.4c14,33-28.2,82.6-94.3,110.6c-66.1,28-131,24-145.1-9C-10.3,111.9,31.9,62.4,98,34.3c66.1-28,131-24,145.1,9Z"/></svg>');
+}
+
+/* CIRCLE */
+.tile-post.circle img {
+  mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><circle cx="154.6" cy="92.7" r="65"/></svg>');
+  -webkit-mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><circle cx="154.6" cy="92.7" r="65"/></svg>');
+}
+
+/* SQUARE */
+.tile-post.square img {
+  mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><rect x="90" y="30" width="130" height="130"/></svg>');
+  -webkit-mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.2 185.4"><rect x="90" y="30" width="130" height="130"/></svg>');
+}

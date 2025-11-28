@@ -1,0 +1,137 @@
+@use "../global/" as *;
+
+$font-sizes: (
+  "14": 1.4rem,
+  "16": 1.6rem,
+  "20": 2rem,
+  "24": 2.4rem,
+  "30": 3rem,
+  "40": 4rem,
+  "60": 6rem,
+  "80": 8rem,
+);
+
+$line-heights: (
+  "09": 0.9,
+  "1": 1,
+  "20": 2rem,
+  "22": 2.2rem,
+  "24": 2.4rem,
+  "28": 2.8rem,
+
+  "30": 3rem,
+  "32": 3.2rem,
+  "50": 5rem,
+);
+
+$font-weights: (
+  "300": 300,
+  "400": 400,
+  "700": 700,
+);
+
+@each $key, $value in $font-sizes {
+  .t-#{$key} {
+    font-size: $value;
+  }
+}
+
+@each $key, $value in $font-sizes {
+  .t-dt-#{$key} {
+    @include mq($dt) {
+      font-size: $value;
+    }
+  }
+}
+
+@each $key, $value in $line-heights {
+  .lh-#{$key} {
+    line-height: $value;
+  }
+}
+
+@each $key, $value in $line-heights {
+  .lh-dt-#{$key} {
+    @include mq($dt) {
+      line-height: $value;
+    }
+  }
+}
+
+@each $key, $value in $font-weights {
+  .fw-#{$key} {
+    font-weight: $value;
+  }
+}
+
+.center {
+  text-align: center;
+}
+
+.upper {
+  text-transform: uppercase;
+}
+
+.btn {
+  background-color: var(--black);
+  font-size: 1.8rem;
+  line-height: 2.2rem;
+  padding: 1rem 1.4rem;
+  border: 2px solid var(--black);
+  color: var(--white);
+  font-weight: 700;
+  transition: all 0.2s ease;
+  width: fit-content;
+  @include mq(big) {
+    font-size: 2.4rem;
+    line-height: 3.2rem;
+  }
+  &:hover {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--white);
+  }
+  &--gradient {
+    background: linear-gradient(90deg, #ffffff 0%, #ff740f 71.18%);
+    color: var(--black);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    padding: 1.6rem 2.7rem;
+    @include mq(dt) {
+      justify-content: center;
+      padding: 1rem 2rem;
+    }
+    &:hover {
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
+    }
+  }
+  &--white {
+    border: 2px solid var(--white);
+    background: transparent;
+  }
+}
+
+.heading {
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 2.5rem;
+
+  @include mq($dt) {
+    margin-left: 11rem;
+    font-size: 6rem;
+    line-height: 1;
+  }
+}
+
+.link {
+  transition: all 0.2s ease;
+  &:hover {
+    color: var(--purple);
+  }
+}

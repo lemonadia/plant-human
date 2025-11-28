@@ -1,0 +1,29 @@
+@use "../global" as *;
+
+.about {
+  padding-top: var(--header-hp-height);
+  position: relative;
+  overflow: hidden;
+
+  &__image {
+    display: none;
+    @include mq(dt) {
+      position: absolute;
+      max-width: 25vw;
+      display: block;
+    }
+    &.first {
+      top: 10%;
+      right: -20%;
+    }
+    &.second {
+      top: 40%;
+      left: -5%;
+    }
+
+    &.third {
+      top: 70%;
+      right: -5%;
+    }
+  }
+}

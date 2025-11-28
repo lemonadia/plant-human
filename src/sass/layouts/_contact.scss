@@ -1,0 +1,57 @@
+@use "../global" as *;
+
+.contact {
+  padding-top: var(--header-hp-height);
+  padding-bottom: var(--header-hp-height);
+
+  a {
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+  }
+
+  &__content {
+    p {
+      margin-bottom: 2rem;
+    }
+    strong {
+      font-weight: 700;
+    }
+  }
+  &__person {
+    position: relative;
+    a {
+      text-decoration: underline;
+    }
+ 
+    &:nth-of-type(odd) {
+      .contact__image {
+        left: -75%;
+      }
+    }
+  }
+
+  &__image {
+  
+    @include mq(dt) {
+      position: absolute;
+      max-width: 25rem;
+      top: 10%;
+      left: -100%;
+     
+    }
+  }
+
+
+  &__logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    @include mq($dt) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

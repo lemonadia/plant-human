@@ -1,0 +1,321 @@
+@use "../global" as *;
+
+.d-flex {
+  display: flex;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.dt-only {
+  display: none;
+
+  @include mq($dt) {
+    display: block;
+  }
+
+  &--flex {
+    @include mq($dt) {
+      display: flex;
+    }
+  }
+}
+
+.mob-only {
+  display: block;
+
+  @include mq($dt) {
+    display: none;
+  }
+}
+
+.unstyled-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.d-none {
+  display: none;
+}
+
+.d-block {
+  display: block;
+}
+
+.d-block-mob {
+  display: block !important;
+
+  @include mq($dt) {
+    display: flex !important;
+  }
+}
+
+.container {
+  width: 100%;
+  padding-right: 1.2rem;
+  padding-left: 1.2rem;
+
+  @include mq($dt) {
+    padding-right: 4rem;
+    padding-left: 4rem;
+  }
+
+  &--dt {
+    padding-right: 0;
+    padding-left: 0;
+
+    @include mq($dt) {
+      padding-right: 4rem;
+      padding-left: 4rem;
+    }
+  }
+
+  &--mob {
+    @include mq($dt) {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+}
+
+.container-narrow {
+  width: 100%;
+  padding-right: 1.2rem;
+  padding-left: 1.2rem;
+
+  @include mq($dt) {
+    padding-right: 20rem;
+    padding-left: 20rem;
+  }
+  @include mq($big) {
+    padding-right: 32rem;
+    padding-left: 32rem;
+  }
+}
+
+section,
+footer {
+  position: relative;
+}
+
+.bt {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--black);
+    z-index: 1;
+
+    @include mq($dt) {
+      top: -2px;
+      height: 2px;
+    }
+  }
+}
+
+video-loop {
+  display: block;
+}
+
+.empty {
+  &:empty {
+    display: block;
+  }
+}
+
+.sr-only,
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  word-wrap: normal !important;
+}
+
+.invisible {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.unstyled-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--black, #111111);
+  cursor: pointer;
+}
+
+.pointer-none {
+  pointer-events: none;
+}
+
+.asset {
+  img,
+  video {
+    width: 100%;
+  }
+}
+
+.grid {
+  @include mq($dt) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.2rem;
+  }
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.center {
+  text-align: center;
+}
+
+.ind-100 {
+  position: relative;
+  z-index: 100;
+}
+
+.ind-10 {
+  position: relative;
+  z-index: 10;
+}
+
+.cookie-notice-container {
+  background-color: var(--black) !important;
+  border: 2px solid var(--white) !important;
+  font-family: var(--font);
+
+  .button-cookies {
+    background-color: var(--black) !important;
+    font-size: 1.8rem !important;
+    color: var(--white) !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+    text-transform: uppercase;
+  }
+}
+
+.two-cols-layout {
+  @include mq($dt) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+  }
+  .first-column {
+    grid-column: 1 / 4;
+  }
+
+  .second-column {
+    grid-column: 5/ 12;
+  }
+}
+
+.small-line {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1rem;
+    width: 2.6rem;
+    height: 2px;
+    background-color: var(--black);
+  }
+}
+
+.p {
+  animation: letterP 5s infinite alternate cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.s {
+  animation: letterS 2.5s infinite alternate cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.r {
+  animation: letterR 5s infinite alternate cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.l {
+  animation: letterL 3s infinite alternate cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+@keyframes letterP {
+  0% {
+    transform: translateX(50px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes letterS {
+  0% {
+    transform: translate3d(42px, -22px, -35px);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes letterR {
+  0% {
+    transform: translateX(40px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes letterL {
+  0% {
+    transform: translateX(-20px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.white {
+  animation: reval 0.5s 3s ease-in forwards;
+  opacity: 0;
+}
+
+@keyframes reval {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.white {
+  &.indu {
+    animation-delay: 3.1s;
+  }
+  &.sl {
+    animation-delay: 3.2s;
+  }
+  &.ros {
+    animation-delay: 3.3s;
+  }
+  &.ludz{
+    animation-delay: 3.4s;
+  }
+}

@@ -1,0 +1,12 @@
+@use "../global" as *;
+
+.archiwum {
+  padding-top: var(--header-hp-height);
+  padding-bottom: var(--header-hp-height);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}

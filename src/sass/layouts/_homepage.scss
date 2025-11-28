@@ -1,0 +1,18 @@
+@use "../global" as *;
+
+.homepage {
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--header-height);
+  overflow: hidden;
+  position: relative;
+  @include mq($dt) {
+    padding-top: var(--header-hp-height);
+  }
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+  }
+}

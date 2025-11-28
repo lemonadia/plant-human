@@ -1,0 +1,70 @@
+@use '../global' as *;
+
+$spacing: (
+  '0': 0,
+  '10': 1rem,
+  '20': 2rem,
+  '30': 3rem,
+	'40': 4rem,
+	'50': 5rem,
+	'60': 5rem,
+	'80': 8rem,
+	'90': 9rem,
+	'100': 10rem,
+	'110': 11rem,
+	'120': 12rem,
+	'140': 14rem,
+	'150': 15rem,
+	'200': 20rem,
+
+);
+
+@each $key, $value in $spacing {
+	.pt-#{$key} {
+		padding-top: $value;
+	}
+	.pb-#{$key} {
+		padding-bottom: $value;
+	}
+	.mt-#{$key} {
+		margin-top: $value;
+	}
+	.mb-#{$key} {
+		margin-bottom: $value;
+	}
+}
+
+@each $key, $value in $spacing {
+	.pt-dt-#{$key} {
+		@include mq($dt) {
+			padding-top: $value;
+		}
+	}
+	.pb-dt-#{$key} {
+		@include mq($dt) {
+			padding-bottom: $value;
+		}
+	}
+	.mt-dt-#{$key} {
+		@include mq($dt) {
+			margin-top: $value;
+		}
+	}
+	.mb-dt-#{$key} {
+		@include mq($dt) {
+			margin-bottom: $value;
+		}
+	}
+}
+
+.pl-dt-70 {
+	@include mq($dt) {
+		padding-left: 7rem;
+	}
+}
+
+.pr-dt-70 {
+	@include mq($dt) {
+		padding-right: 7rem;
+	}
+}

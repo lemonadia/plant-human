@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "DiGrotesk";
+  src:
+    url("./../fonts/DiGroteskKatoScience-Regular.woff") format("woff");
+  // font-display: swap;
+  font-display: block;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "DiGrotesk";
+  src:
+  url("./../fonts/DiGroteskKatoScience-Medium.woff") format("woff");
+  // font-display: swap;
+  font-display: block;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "DiGrotesk";
+  src:
+  url("./../fonts/DiGroteskKatoScience-Bold.woff") format("woff");
+  // font-display: swap;
+  font-display: block;
+  font-weight: 700;
+}

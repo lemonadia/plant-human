@@ -1,0 +1,176 @@
+@use "../global" as *;
+
+.conference {
+  padding-top: var(--header-hp-height);
+
+  &__txt {
+    width: 80%;
+  }
+  &__item {
+    display: flex;
+    gap: 2rem;
+    margin: 0 0 3rem 0;
+    font-size: 1.6rem;
+    line-height: 3rem;
+
+    @include mq($dt) {
+      margin: 0 0 3rem 5rem;
+      gap: 2rem;
+
+    }
+
+   
+    span {
+      display: block;
+      width: 20%;
+    }
+
+
+    strong {
+      font-weight: 700;
+    }
+  }
+  &__content {
+    p {
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__form {
+    background-color: var(--blue);
+
+    .row {
+      padding-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      @include mq($dt) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        padding-bottom: 3rem;
+      }
+
+      &.full {
+        @include mq($dt) {
+          display: flex;
+        }
+      }
+    }
+
+    label {
+      margin-top: 0.5rem;
+    }
+
+    select,
+    input,
+    textarea {
+      font-size: 1.4rem;
+      line-height: 1.8rem;
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      border-bottom: 2px solid black;
+      padding: 1.3rem 1rem;
+      vertical-align: top;
+      transition: outline-color 0.25s ease-out;
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      margin-top: 1rem;
+      border-radius: 0;
+    }
+
+    input[type="submit"] {
+      font-family: var(--font-2);
+      font-size: 2rem;
+      line-height: 2.4rem;
+      color: var(--black);
+      background-color: var(--black);
+      border-radius: 50%;
+      width: 20rem;
+      height: 20rem;
+      display: block;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      color: var(--white);
+      cursor: pointer;
+      text-wrap: wrap;
+      margin: 0 auto;
+      margin-top: 4rem;
+      transition: all 0.18s ease-in;
+      &:hover {
+        color: var(--blue);
+      }
+
+      &[disabled] {
+        opacity: 0.5;
+      }
+    }
+  }
+  &__info {
+    strong {
+      font-weight: 700;
+    }
+    p {
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__form-text {
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    object-fit: cover;
+    max-height: 60vh;
+    margin-bottom: 8rem;
+  }
+
+  &__sign {
+    display: block;
+    position: relative;
+    color: var(--white);
+    width: 200px;
+    height: 125px;
+    margin-top: 6rem;
+ 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+
+    @include mq(dt) {
+      width: 100%;
+
+    }
+    span {
+      transform: ratate(0);
+      position: relative;
+      z-index: 10;
+    
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      transform: rotate(-25deg);
+      background-color: var(--black);
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      transition: all 0.2s ease;
+    }
+     &:hover {
+      color: var(--black);
+      &::before {
+        background-color: var(--blue);
+      }
+     }
+  }
+}

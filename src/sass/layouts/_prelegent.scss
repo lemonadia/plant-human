@@ -1,0 +1,73 @@
+@use "../global" as *;
+
+.sg-prelegent {
+  padding-top: var(--header-hp-height);
+  &__content {
+    p {
+      margin-bottom: 2rem;
+    }
+  }
+  &__inner {
+    padding-bottom: var(--header-hp-height);
+  }
+  &__image {
+    @include mq(tab) {
+      max-width: 50%;
+    }
+    @include mq(dt) {
+      transform: translateX(-50%);
+      max-width: 100%;
+    }
+  }
+}
+
+
+.prelegents {
+  &__item {
+    background-color: var(--blue);
+    width: 80vw;
+    @include mq($sdt) {
+      width: 24vw;
+    }
+    @include mq($big) {
+      width: 18vw;
+    }
+    &:hover {
+      .prelegents__image {
+        img {
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+  &__content {
+    padding: 2rem;
+  }
+
+  &__image {
+    height: 80vw;
+    overflow: hidden;
+    img {
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.25s cubic-bezier(0.46,0.03,0.52,0.96);
+    }
+   
+    @include mq($dt) {
+      height: 18vw;
+    }
+  }
+}
+
+.back {
+  position: absolute;
+  top: 10rem;
+  svg {
+    transition: all 0.2s ease;
+  }
+  &:hover {
+    svg {
+      transform: translateX(-10px);
+    }
+  }
+}
